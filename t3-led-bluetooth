@@ -1,0 +1,38 @@
+#include <BluetoothSerial.h>
+
+// Definisikan pin untuk LED
+#define LED_PIN 12 // GPIO 12 untuk LED
+
+// Inisialisasi Bluetooth Serial
+BluetoothSerial SerialBT;
+
+void setup() {
+  // Inisialisasi pin LED sebagai output
+  pinMode(LED_PIN, OUTPUT);
+  
+  // Matikan LED saat startup
+  digitalWrite(LED_PIN, LOW);
+  
+  // Inisialisasi Bluetooth dengan nama perangkat
+  SerialBT.begin("ESP32_LED_Control"); // Nama Bluetooth perangkat
+  Serial.begin(115200); // Untuk debugging
+  Serial.println("Bluetooth siap, sambungkan ke ESP32_LED_Control");
+}
+
+void loop() {
+  // Periksa jika ada data Bluetooth masuk
+  if (SerialBT.available()) {
+    char command = SerialBT.read();
+    
+    // Perintah '1' untuk menghidupkan LED
+    if (command == '1') {
+      digitalWrite(LED_PIN, HIGH);
+      SerialBT.println("LED ON");
+    }
+    // Perintah '0' untuk mematikan LED
+    else if (command == '0') {
+      digitalWrite(LED_PIN, LOW);
+      SerialBT.println("LED OFF");
+    }
+  }
+}
